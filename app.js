@@ -40,21 +40,25 @@ function setMode(mode) {
     document.body.dataset.mode = mode;
     const graphView = document.getElementById('graph-view');
     const listView = document.getElementById('list-view');
+    const hero = document.getElementById('top');
     const toggleBtn = document.getElementById('mode-toggle');
     const listNav = document.getElementById('list-nav');
 
     if (mode === 'graph') {
         graphView.hidden = false;
         listView.hidden = true;
+        hero.hidden = true;
         listNav.hidden = true;
-        toggleBtn.innerHTML = `<i class="fas fa-list"></i> <span>${t('modeToList')}</span>`;
+        closeMenu();
+        toggleBtn.textContent = t('modeToList');
+        window.scrollTo(0, 0);
         renderGraph();
     } else {
         graphView.hidden = true;
         listView.hidden = false;
+        hero.hidden = false;
         listNav.hidden = false;
-        toggleBtn.innerHTML = `<i class="fas fa-diagram-project"></i> <span>${t('modeToGraph')}</span>`;
-        toggleBtn.classList.add('is-cta');
+        toggleBtn.textContent = t('modeToGraph');
         teardownGraph();
     }
 }
@@ -63,8 +67,12 @@ function applyTranslations() {
     document.querySelectorAll('[data-i18n]').forEach(el => {
         el.textContent = t(el.dataset.i18n);
     });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        el.innerHTML = t(el.dataset.i18nHtml);
+    });
     document.querySelector('.lang-toggle-label').textContent = t('langSwitchTo');
     document.documentElement.lang = CURRENT_LANG;
+    document.getElementById('panel-close-btn').setAttribute('aria-label', t('navClose'));
 }
 
 function setLang(lang) {
@@ -79,6 +87,7 @@ function setLang(lang) {
     closeDetailPanel();
     applyTranslations();
     buildListView();
+    buildConstellation();
     setMode(document.body.dataset.mode);
 }
 
@@ -92,7 +101,12 @@ function initModeToggle() {
     const toggleBtn = document.getElementById('mode-toggle');
     toggleBtn.addEventListener('click', () => {
         const next = document.body.dataset.mode === 'graph' ? 'list' : 'graph';
-        setMode(next);
+        const go = () => { setMode(next); initChapters(); };
+        if (document.startViewTransition && !FX_REDUCED) {
+            document.startViewTransition(go);
+        } else {
+            go();
+        }
     });
 }
 
@@ -106,30 +120,71 @@ function initPanel() {
     });
 }
 
+function closeMenu() {
+    const nav = document.getElementById('list-nav');
+    const btn = document.getElementById('menu-toggle');
+    nav.classList.remove('is-open');
+    btn.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('menu-open');
+}
+
+function initMenu() {
+    const btn = document.getElementById('menu-toggle');
+    btn.addEventListener('click', () => {
+        const open = !document.getElementById('list-nav').classList.contains('is-open');
+        document.getElementById('list-nav').classList.toggle('is-open', open);
+        btn.setAttribute('aria-expanded', String(open));
+        document.body.classList.toggle('menu-open', open);
+    });
+}
+
 function initListNav() {
-    document.querySelectorAll('.list-nav-link').forEach(link => {
+    document.querySelectorAll('.list-nav-link, .nav-brand, .text-link[href^="#"]').forEach(link => {
         link.addEventListener('click', (e) => {
-            e.preventDefault();
             const target = document.querySelector(link.getAttribute('href'));
-            if (target) {
-                window.scrollTo({ top: target.offsetTop - 76, behavior: 'smooth' });
-            }
+            if (!target) return;
+            e.preventDefault();
+            closeMenu();
+            const top = target.id === 'top' ? 0 : target.getBoundingClientRect().top + window.pageYOffset - 56;
+            window.scrollTo({ top, behavior: 'smooth' });
         });
     });
 
-    window.addEventListener('scroll', () => {
+    const header = document.getElementById('app-header');
+    let lastY = 0;
+    const onScroll = () => {
+        const y = window.pageYOffset;
+        header.classList.toggle('is-scrolled', y > window.innerHeight * 0.6);
+        // Goes away while reading downward, returns the moment you scroll up.
+        const goingDown = y > lastY + 4;
+        const goingUp = y < lastY - 4;
+        if (goingDown && y > window.innerHeight * 0.8 && !document.body.classList.contains('menu-open')) header.classList.add('is-hidden');
+        else if (goingUp || y < window.innerHeight * 0.8) header.classList.remove('is-hidden');
+        lastY = y;
         if (document.body.dataset.mode !== 'list') return;
         const sections = document.querySelectorAll('#list-view section[id]');
         let current = '';
         sections.forEach(section => {
-            if (window.pageYOffset >= section.offsetTop - 120) {
-                current = section.id;
-            }
+            if (y >= section.offsetTop - 160) current = section.id;
         });
         document.querySelectorAll('.list-nav-link').forEach(link => {
             link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
         });
-    });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+}
+
+// Browsers without scroll-driven animations: scale the wordmark by hand.
+function initWordmark() {
+    if (window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()')) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const name = document.getElementById('hero-name');
+    const update = () => {
+        const p = Math.min(1, Math.max(0, window.pageYOffset / window.innerHeight));
+        name.style.transform = `scale(${1 - p * 0.06})`;
+    };
+    window.addEventListener('scroll', () => window.requestAnimationFrame(update), { passive: true });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -142,10 +197,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     applyTranslations();
     buildListView();
+    buildConstellation();
     initModeToggle();
     initLangToggle();
     initPanel();
+    initMenu();
     initListNav();
+    initWordmark();
+    initFxStatic();
+    if (window.initSky) initSky();
 
     setMode('list');
 });

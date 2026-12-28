@@ -15,10 +15,10 @@ let graphState = {
 };
 
 function nodeRadius(node) {
-    if (node.type === 'core') return 58;
-    if (node.featured) return 48;
-    if (node.type === 'tech') return 30;
-    return 40;
+    if (node.type === 'core') return 66;
+    if (node.featured) return 54;
+    if (node.type === 'tech') return 42;
+    return 48;
 }
 
 function buildGraphDom() {

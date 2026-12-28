@@ -1,193 +1,30 @@
-# Portfolio - AI Engineer
+# Pedro Mesaglio — Portfolio
 
-Portfolio web profesional y moderno para mostrar proyectos de Inteligencia Artificial y Machine Learning.
+Sitio estático (HTML/CSS/JS plano, sin build) desplegado en Vercel: https://pedromesaglio.vercel.app
 
-## Características
+## Dirección de diseño: "cielo de medianoche a través de vidrio" (estilo Air)
+Los fondos salen del mundo de un AI Engineer: un **cielo continuo de nubes de embeddings** dibujado en código (`sky.js`), una sola capa fija con clusters de miles de puntos luminosos unidos a sus vecinos más cercanos. Rota con el cursor y con el scroll, y cambia de color de sección en sección (azul → violeta → índigo → crepúsculo). Los productos viven en tarjetas claras (Haze) que flotan sobre ese cielo. Tipografía, tres voces: **Big Shoulders Display 900** (nombres y carteles), **Instrument Serif** en redondo e itálica (frases importantes y una palabra de acento por título) e **Instrument Sans** variable (texto e interfaz, con peso afinado sobre fondos oscuros). Escala por roles (14 · 17 · 20 · 24–30 · 32–46 serif · 44–76 títulos · display), tracking por tamaño, `text-wrap: balance/pretty` y números tabulares.
 
-- Diseño moderno y profesional con tema oscuro
-- Totalmente responsive (móvil, tablet, desktop)
-- Animaciones suaves y efectos visuales
-- Secciones optimizadas para AI Engineer:
-  - Presentación personalizada
-  - Sobre mí
-  - Habilidades técnicas en IA/ML
-  - Galería de proyectos
-  - Información de contacto
-- Navegación fluida con scroll suave
-- Menú hamburguesa para móviles
+## Estructura
+- `index.html` — esqueleto, hero y panel de detalle
+- `styles.css` — tokens, layout y efectos
+- `data.js` — contenido (ES/EN), aristas del grafo y textos de interfaz
+- `sky.js` — cielo fijo de nubes de embeddings (canvas), con tono por sección (`data-tone`)
+- `showcase.js` — ventana con pestañas que recorre SecretarIA, Edisolutions y Mueble Libre con capturas reales (2 por proyecto)
+- `constellation.js` — mapa del hero (proyectos ↔ tecnologías, parallax con el cursor)
+- `graph.js` — vista de grafo completa (d3-force) con panel de detalle
+- `list.js` — vista de lista (Proyectos, Sobre mí, Experiencia, Skills, Contacto)
+- `fx.js` — letras del nombre, títulos con máscara, cursor, capítulos, inclinación de la ventana
+- `app.js` — modo lista/grafo, idioma, menú, scroll
+- `assets/` — CV y `assets/projects/` (capturas reales de los productos)
 
-## Tecnologías Utilizadas
+## Efectos
+Todo usa solo `transform`/`opacity`/`clip-path` y se desactiva con `prefers-reduced-motion`. El contenido nunca queda oculto si el JS falla.
 
-- HTML5
-- CSS3 (con variables CSS y Grid/Flexbox)
-- JavaScript (Vanilla)
-- Font Awesome (para iconos)
-
-## Instalación y Uso
-
-### Opción 1: Abrir directamente
-
-1. Abre el archivo `index.html` en tu navegador web favorito
-2. El portfolio se cargará automáticamente
-
-### Opción 2: Servidor local
-
-Para una mejor experiencia, puedes usar un servidor local:
-
-#### Con Python:
+## Correr local
 ```bash
-# Python 3
-python -m http.server 8000
-
-# Luego abre en el navegador: http://localhost:8000
+python3 -m http.server 8000
 ```
 
-#### Con Node.js (usando http-server):
-```bash
-# Instalar http-server globalmente
-npm install -g http-server
-
-# Ejecutar servidor
-http-server
-
-# Abrir en el navegador: http://localhost:8080
-```
-
-#### Con VS Code:
-- Instala la extensión "Live Server"
-- Click derecho en `index.html` > "Open with Live Server"
-
-## Personalización
-
-### 1. Información Personal
-
-Edita `index.html` y actualiza:
-- Nombre en la sección hero (línea 33)
-- Texto "Sobre Mí" (líneas 46-48)
-- Email y enlaces de redes sociales (líneas 159-170)
-
-### 2. Proyectos
-
-Modifica los proyectos en la sección de proyectos (líneas 91-157):
-- Título del proyecto
-- Descripción
-- Tecnologías utilizadas (tags)
-- Enlaces a GitHub y demos
-
-Para agregar más proyectos, copia uno de los bloques `.project-card` y personalízalo.
-
-### 3. Habilidades
-
-Actualiza las habilidades en la sección skills (líneas 55-88):
-- Cambia los títulos
-- Modifica las tecnologías listadas
-- Cambia los iconos de Font Awesome si lo deseas
-
-### 4. Colores y Estilos
-
-Edita las variables CSS en `styles.css` (líneas 9-16):
-```css
-:root {
-    --primary-color: #6366f1;
-    --secondary-color: #8b5cf6;
-    --dark-bg: #0f172a;
-    --light-bg: #1e293b;
-    --text-primary: #f1f5f9;
-    --text-secondary: #cbd5e1;
-    --accent: #22d3ee;
-}
-```
-
-### 5. Iconos
-
-Los iconos vienen de Font Awesome. Puedes cambiarlos usando cualquier icono de:
-https://fontawesome.com/icons
-
-Ejemplo: `<i class="fas fa-robot"></i>`
-
-## Estructura de Archivos
-
-```
-Portfolio/
-│
-├── index.html          # Estructura principal del portfolio
-├── styles.css          # Estilos y diseño
-├── script.js           # Interactividad y animaciones
-└── README.md          # Documentación
-```
-
-## Características Destacadas
-
-### Responsive Design
-- Diseño adaptativo para todas las pantallas
-- Menú hamburguesa en móviles
-- Grid flexible para proyectos y habilidades
-
-### Animaciones
-- Efecto de aparición al hacer scroll
-- Hover effects en tarjetas
-- Transiciones suaves
-- Efecto de escritura en el título (opcional)
-
-### Navegación
-- Scroll suave entre secciones
-- Indicador de sección activa en la navegación
-- Navbar con efecto de transparencia
-
-## Consejos de Personalización
-
-1. **Imágenes de Proyectos**: Puedes reemplazar los iconos de Font Awesome con imágenes reales:
-   ```html
-   <div class="project-image">
-       <img src="ruta/a/tu/imagen.jpg" alt="Proyecto">
-   </div>
-   ```
-
-2. **Agregar CV para Descargar**:
-   ```html
-   <a href="tu-cv.pdf" download class="btn btn-primary">Descargar CV</a>
-   ```
-
-3. **Integrar Formulario de Contacto**: Considera usar servicios como Formspree o EmailJS para agregar un formulario funcional.
-
-4. **Analytics**: Agrega Google Analytics o similar para trackear visitantes.
-
-## Despliegue
-
-### GitHub Pages (Gratis)
-1. Crea un repositorio en GitHub
-2. Sube estos archivos
-3. Ve a Settings > Pages
-4. Selecciona la rama main
-5. Tu sitio estará en: `https://tu-usuario.github.io/nombre-repo`
-
-### Netlify (Gratis)
-1. Arrastra la carpeta del proyecto a netlify.com/drop
-2. Tu sitio se desplegará automáticamente
-
-### Vercel (Gratis)
-1. Instala Vercel CLI: `npm i -g vercel`
-2. Ejecuta: `vercel`
-3. Sigue las instrucciones
-
-## Próximas Mejoras Sugeridas
-
-- [ ] Agregar sección de blog
-- [ ] Integrar formulario de contacto funcional
-- [ ] Modo claro/oscuro toggle
-- [ ] Sección de certificaciones
-- [ ] Testimonios de clientes/colegas
-- [ ] Integración con CMS (Content Management System)
-- [ ] Versión multiidioma
-
-## Licencia
-
-Este proyecto es de uso libre. Siéntete libre de usarlo y modificarlo según tus necesidades.
-
-## Soporte
-
-Para cualquier pregunta o sugerencia, no dudes en contactar.
-
----
-
-Desarrollado con dedicación para AI Engineers
+## Capturas
+Salen de las apps corriendo en local, solo pantallas públicas (landing de SecretarIA, landing y panel de ejemplo de Edisolutions, home y ficha de Mueble Libre). No hay datos de clientes. Para actualizarlas, levantar cada app y volver a capturar a 1440×900.

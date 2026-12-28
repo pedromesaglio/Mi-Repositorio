@@ -5,60 +5,56 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pedro Mesaglio — AI Engineer & Full-Stack Developer</title>
     <meta name="description" content="Pedro Mesaglio — AI Engineer y desarrollador Full-Stack. Python, FastAPI/Flask, LangGraph, RAG, Next.js.">
+    <meta name="theme-color" content="#0a1a3d">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 <body data-mode="list">
-    <div class="bg-wash" aria-hidden="true"></div>
-    <canvas id="bg-particles" aria-hidden="true"></canvas>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
 
-    <!-- Header -->
-    <header class="app-header">
-        <div class="container header-inner">
-            <a href="#" class="nav-brand" onclick="return false;">Pedro<span>.</span>Mesaglio</a>
+    <header class="app-header" id="app-header">
+        <a href="#top" class="nav-brand" id="nav-brand" aria-label="Pedro Mesaglio — inicio">Pedro Mesaglio</a>
 
-            <nav id="list-nav" class="list-nav">
-                <a href="#about" class="list-nav-link" data-i18n="navAbout">Sobre mí</a>
-                <a href="#experience" class="list-nav-link" data-i18n="navExperience">Experiencia</a>
-                <a href="#projects" class="list-nav-link" data-i18n="navProjects">Proyectos</a>
-                <a href="#skills" class="list-nav-link" data-i18n="navSkills">Skills</a>
-                <a href="#education" class="list-nav-link" data-i18n="navEducation">Educación</a>
-                <a href="#contact" class="list-nav-link" data-i18n="navContact">Contacto</a>
-            </nav>
+        <nav id="list-nav" class="list-nav" aria-label="Principal">
+            <a href="#projects" class="list-nav-link" data-i18n="navProjects">Proyectos</a>
+            <a href="#about" class="list-nav-link" data-i18n="navAbout">Sobre mí</a>
+            <a href="#experience" class="list-nav-link" data-i18n="navExperience">Experiencia</a>
+            <a href="#skills" class="list-nav-link" data-i18n="navSkills">Skills</a>
+            <a href="#contact" class="list-nav-link" data-i18n="navContact">Contacto</a>
+        </nav>
 
-            <div class="header-actions">
-                <button id="mode-toggle" class="mode-toggle-btn is-cta" type="button">
-                    <i class="fas fa-diagram-project"></i> <span>Ver grafo</span>
-                </button>
-
-                <span class="header-divider" aria-hidden="true"></span>
-
-                <button id="lang-toggle" class="lang-toggle-btn" type="button" aria-label="Switch language / Cambiar idioma">
-                    <i class="fas fa-globe"></i><span class="lang-toggle-label">EN</span>
-                </button>
-                <a href="assets/CV_Pedro_Mesaglio.pdf" download class="nav-cv-btn">
-                    <i class="fas fa-arrow-down"></i><span class="cv-btn-label" data-i18n="cvLabel">Descargar CV</span>
-                </a>
-
-                <span class="header-divider" aria-hidden="true"></span>
-
-                <div class="header-icons">
-                    <a href="mailto:pedromesaglio05@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
-                    <a href="https://github.com/pedromesaglio" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/pedro-mesaglio-49946a307/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                </div>
-            </div>
+        <div class="header-actions">
+            <button id="mode-toggle" class="header-btn" type="button" data-i18n="modeToGraph">Ver grafo</button>
+            <button id="lang-toggle" class="header-btn" type="button" aria-label="Switch language / Cambiar idioma"><span class="lang-toggle-label">EN</span></button>
+            <button id="menu-toggle" class="header-btn menu-toggle" type="button" aria-expanded="false" aria-controls="list-nav" data-i18n="navMenu">Menú</button>
         </div>
     </header>
 
     <!-- Graph View -->
-    <section id="graph-view" class="graph-view" hidden>
-        <p class="graph-hint" data-i18n="graphHint">$ explorá el grafo — arrastrá los nodos, pasá el mouse para ver conexiones, hacé click para ver el detalle</p>
+    <section id="graph-view" class="graph-view" hidden aria-label="Grafo">
+        <p class="graph-hint" data-i18n="graphHint">Explorá el grafo.</p>
         <div id="graph-canvas" class="graph-canvas"></div>
+    </section>
+
+    <!-- Hero -->
+    <section id="top" class="hero" data-tone="blue">
+        <div class="hero-copy">
+            <h1 class="hero-name" id="hero-name">Pedro Mesaglio</h1>
+            <p class="hero-line" data-i18n-html="heroLine">AI Engineer full-stack. Construyo productos con <em class="cursive">IA</em> de punta a punta.</p>
+            <div class="hero-actions">
+                <a href="#projects" class="btn btn-light" data-i18n="heroProjects">Ver proyectos</a>
+                <a href="assets/CV_Pedro_Mesaglio.pdf" download class="btn btn-ghost" data-i18n="cvLabel">Descargar CV</a>
+            </div>
+        </div>
+        <div class="map-card">
+            <div class="map-bar" aria-hidden="true"><i></i><i></i><i></i><span>Stack</span></div>
+            <div id="constellation" class="constellation" role="group"></div>
+            <p class="hero-hint" data-i18n="heroHint">Elegí un proyecto y mirá qué tecnologías lo sostienen.</p>
+        </div>
     </section>
 
     <!-- List View (built from data.js) -->
@@ -67,16 +63,17 @@
     <!-- Detail Panel -->
     <div id="detail-backdrop" class="detail-backdrop"></div>
     <aside id="detail-panel" class="detail-panel" role="dialog" aria-modal="true" aria-label="Detalle">
-        <button id="panel-close-btn" class="panel-close-btn" type="button" aria-label="Cerrar">
-            <i class="fas fa-xmark"></i>
-        </button>
+        <button id="panel-close-btn" class="panel-close-btn" type="button" aria-label="Cerrar">&times;</button>
         <div id="detail-panel-body" class="detail-panel-body"></div>
     </aside>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-    <script src="background.js"></script>
     <script src="data.js"></script>
     <script src="graph.js"></script>
+    <script src="fx.js"></script>
+    <script src="sky.js"></script>
+    <script src="constellation.js"></script>
+    <script src="showcase.js"></script>
     <script src="list.js"></script>
     <script src="app.js"></script>
 </body>

@@ -688,11 +688,67 @@ const UI_STRINGS = {
         navSkills: 'Skills',
         navEducation: 'Educación',
         navContact: 'Contacto',
+        navMenu: 'Menú',
+        navClose: 'Cerrar',
         cvLabel: 'Descargar CV',
         modeToList: 'Ver como lista',
         modeToGraph: 'Ver grafo',
-        graphHint: '$ explorá el grafo — arrastrá los nodos, pasá el mouse para ver conexiones, hacé click para ver el detalle',
-        langSwitchTo: 'EN'
+        graphHint: 'Explorá el grafo: arrastrá los nodos, pasá el mouse para ver conexiones, hacé click para ver el detalle.',
+        langSwitchTo: 'EN',
+        heroProjects: 'Ver proyectos',
+        heroHint: 'Elegí un proyecto y mirá qué tecnologías lo sostienen.',
+        heroLine: 'AI Engineer full-stack. Construyo productos con <em class="cursive">IA</em> de punta a punta.',
+        showTitle: 'Mis proyectos, <em class="cursive">en acción</em>',
+        showSub: 'Tres productos que construí de punta a punta. Mirá cómo funcionan.',
+        showDetail: 'Ver detalle',
+        shotAlt: 'Captura real de',
+        showPlay: 'Reproducir',
+        aboutTitle: 'Sobre <em class="cursive">mí</em>',
+        expTitle: 'Experiencia',
+        skillsTitle: 'Mis <em class="cursive">skills</em>',
+        contactDisplay: 'Hablemos.',
+        tabSecretaria: 'SecretarIA',
+        tabEdi: 'Edisolutions',
+        tabMueble: 'Mueble Libre',
+        scrDay: 'Jueves 28',
+        scrConfirmed: 'Turno confirmado',
+        scrFree: 'Libre',
+        scrDocTitle: 'Expensas · Octubre',
+        scrRowOrd: 'Expensas ordinarias',
+        scrRowRes: 'Fondo de reserva',
+        scrRowTotal: 'Total',
+        scrSearch: 'sillón de roble',
+        scrFind: 'Buscar',
+        scrItem1: 'Sillón de roble',
+        scrItem2: 'Sillón escandinavo',
+        scrItem3: 'Poltrona de cuero',
+        constellationLabel: 'Mapa de proyectos y tecnologías de Pedro Mesaglio',
+        aboutFactLocation: 'Ubicación',
+        aboutFactStudies: 'Estudios',
+        aboutFactLanguages: 'Idiomas',
+        skillsLead: 'Elegí una tecnología y mirá en qué proyectos la usé.',
+        skillsEmpty: 'Ninguna tecnología elegida todavía.',
+        skillsUsedIn: '{tech} se usa en {list}.',
+        skillsAnd: 'y',
+        exhibitLabel: 'Ilustración de la interfaz de',
+        exhibitCalendar: 'Agregar a Google Calendar',
+        exhibitSecretariaName: 'Consultorio Ríos',
+        exhibitSecretariaQ: '¿Tienen turno el jueves?',
+        exhibitSecretariaA: 'Tengo jueves 10:30 y 16:00. ¿Cuál preferís?',
+        exhibitSecretariaPick: '16:00',
+        exhibitSecretariaOk: 'Turno confirmado · jueves 16:00',
+        exhibitEdiName: 'Asistente de consorcio',
+        exhibitEdiQ: 'Quiero ver mi saldo',
+        exhibitEdiA: 'Este mes tu expensa es de $ 84.500. Te envío el detalle en PDF.',
+        exhibitEdiFile: 'expensas-octubre.pdf',
+        exhibitEdiClaim: 'Hacer un reclamo',
+        exhibitEdiEmergency: 'Emergencia',
+        exhibitMuebleTitle: 'Sillón de roble',
+        exhibitMuebleMeta: 'Usado · Buen estado · Palermo',
+        exhibitMuebleCta: 'Contactar al vendedor',
+        footerTag: 'AI Engineer y desarrollador full-stack',
+        footerCv: 'CV',
+        footerRights: '2026 · Buenos Aires',
     },
     en: {
         navAbout: 'About',
@@ -701,11 +757,67 @@ const UI_STRINGS = {
         navSkills: 'Skills',
         navEducation: 'Education',
         navContact: 'Contact',
+        navMenu: 'Menu',
+        navClose: 'Close',
         cvLabel: 'Download CV',
         modeToList: 'View as list',
         modeToGraph: 'View graph',
-        graphHint: '$ explore the graph — drag the nodes, hover to see connections, click to see details',
-        langSwitchTo: 'ES'
+        graphHint: 'Explore the graph: drag the nodes, hover to see connections, click for details.',
+        langSwitchTo: 'ES',
+        heroProjects: 'See projects',
+        heroHint: 'Pick a project and see which technologies hold it up.',
+        heroLine: 'Full-stack AI Engineer. I build products with <em class="cursive">AI</em> end to end.',
+        showTitle: 'My projects, <em class="cursive">in action</em>',
+        showSub: 'Three products I built end to end. See how they work.',
+        showDetail: 'See details',
+        shotAlt: 'Real screenshot of',
+        showPlay: 'Play',
+        aboutTitle: 'About <em class="cursive">me</em>',
+        expTitle: 'Experience',
+        skillsTitle: 'My <em class="cursive">skills</em>',
+        contactDisplay: "Let's talk.",
+        tabSecretaria: 'SecretarIA',
+        tabEdi: 'Edisolutions',
+        tabMueble: 'Mueble Libre',
+        scrDay: 'Thursday 28',
+        scrConfirmed: 'Appointment confirmed',
+        scrFree: 'Free',
+        scrDocTitle: 'Expenses · October',
+        scrRowOrd: 'Regular expenses',
+        scrRowRes: 'Reserve fund',
+        scrRowTotal: 'Total',
+        scrSearch: 'oak armchair',
+        scrFind: 'Find',
+        scrItem1: 'Oak armchair',
+        scrItem2: 'Scandinavian armchair',
+        scrItem3: 'Leather lounge chair',
+        constellationLabel: 'Map of Pedro Mesaglio\'s projects and technologies',
+        aboutFactLocation: 'Location',
+        aboutFactStudies: 'Studies',
+        aboutFactLanguages: 'Languages',
+        skillsLead: 'Pick a technology and see which projects I used it in.',
+        skillsEmpty: 'No technology picked yet.',
+        skillsUsedIn: '{tech} is used in {list}.',
+        skillsAnd: 'and',
+        exhibitLabel: 'Interface illustration of',
+        exhibitCalendar: 'Add to Google Calendar',
+        exhibitSecretariaName: 'Ríos Clinic',
+        exhibitSecretariaQ: 'Any appointments on Thursday?',
+        exhibitSecretariaA: 'I have Thursday 10:30 and 16:00. Which do you prefer?',
+        exhibitSecretariaPick: '16:00',
+        exhibitSecretariaOk: 'Appointment confirmed · Thursday 16:00',
+        exhibitEdiName: 'Building assistant',
+        exhibitEdiQ: 'I want to see my balance',
+        exhibitEdiA: 'This month your fee is $ 84,500. I am sending you the PDF breakdown.',
+        exhibitEdiFile: 'expenses-october.pdf',
+        exhibitEdiClaim: 'File a claim',
+        exhibitEdiEmergency: 'Emergency',
+        exhibitMuebleTitle: 'Oak armchair',
+        exhibitMuebleMeta: 'Used · Good condition · Palermo',
+        exhibitMuebleCta: 'Contact the seller',
+        footerTag: 'AI Engineer and full-stack developer',
+        footerCv: 'CV',
+        footerRights: '2026 · Buenos Aires',
     }
 };
 
@@ -794,7 +906,7 @@ function renderAboutContent(node) {
     const d = node.detail;
     return `
         <p class="detail-role">${escapeHtml(d.role)}</p>
-        <p class="detail-meta"><i class="fas fa-location-dot"></i> ${escapeHtml(d.location)}</p>
+        <p class="detail-meta">${escapeHtml(d.location)}</p>
         ${d.paragraphs.map(p => `<p class="detail-paragraph">${escapeHtml(p)}</p>`).join('')}
     `;
 }
@@ -819,8 +931,8 @@ function renderExperienceContent(node) {
 function renderProjectContent(node) {
     const d = node.detail;
     return `
-        <span class="project-eyebrow">${escapeHtml(d.eyebrow)}</span>
         <h3>${escapeHtml(d.title)}</h3>
+        <p class="project-meta">${escapeHtml(d.eyebrow)}</p>
         <p class="project-desc">${escapeHtml(d.desc)}</p>
         ${d.bullets && d.bullets.length ? `
             <ul class="project-list">
@@ -871,7 +983,7 @@ function renderContactContent(node) {
         <div class="detail-contact-links">
             ${d.channels.map(c => `
                 <a href="${c.href}" class="contact-link" ${c.href.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>
-                    <i class="${c.icon}"></i><span>${escapeHtml(c.label)}</span>
+                    <span>${escapeHtml(c.label)}</span>
                 </a>
             `).join('')}
         </div>
