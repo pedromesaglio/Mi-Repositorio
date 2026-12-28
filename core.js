@@ -60,7 +60,7 @@ function coreScenes() {
     const heroPose = narrow
         ? { x: 0.5, y: vh < 700 ? 0.47 : 0.43, w: Math.min(vw * 0.58, vh * (vh < 700 ? 0.26 : 0.28)), flat: 1 }
         : { x: 0.5, y: 0.54, w: Math.min(vw * 0.2, vh * 0.27), flat: 1 };
-    const side = narrow ? { x: 0.5, y: vh < 700 ? 0.19 : 0.27 } : { x: 0.7, y: 0.5 };
+    const side = narrow ? { x: 0.5, y: vh < 700 ? 0.16 : 0.27 } : { x: 0.7, y: 0.5 };
     const openPose = { x: narrow ? 0.33 : 0.5, y: 0.52, w: fit(narrow ? 0.66 : 0.82), e: 1, rim: 0.9, labels: 1 };
 
     // Without motion the core stands from the start: keep it clear of the name.
@@ -76,9 +76,11 @@ function coreScenes() {
 
     // Then the camera travels layer by layer.
     stack.querySelectorAll('.step').forEach((step, i) => {
-        const at = top(step) - (vh - step.offsetHeight) / 2;
-        const pose = { ...side, w: zoom, e: 1, focus: i, follow: 1, lit: 1 };
-        list.push(k(at - vh * 0.12, pose), k(at + vh * 0.12, pose));
+        // on a phone the text stays pinned for a while: hold the layer with it
+        const at = narrow ? top(step) + vh * 0.2 : top(step) - (vh - step.offsetHeight) / 2;
+        const hold = vh * (narrow ? 0.25 : 0.12);
+        const pose = { ...side, w: narrow && vh < 700 ? zoom * 0.8 : zoom, e: 1, focus: i, follow: 1, lit: 1 };
+        list.push(k(at - hold, pose), k(at + hold, pose));
     });
 
     list.push(k(top(projects), { x: narrow ? 0.5 : 0.88, y: 0.5, w: zoom * 0.5, alpha: 0 }));
@@ -301,9 +303,37 @@ function paintShots() {
     });
 }
 
+// Phone only: each layer's text is pinned at the bottom and fades to the next,
+// over one still shade, so nothing with an edge ever slides across the core.
+let stackShade = null;
+function paintSteps() {
+    const stack = document.getElementById('stack');
+    if (!stack || FX_REDUCED) return;
+    if (!stackShade) {
+        stackShade = document.createElement('i');
+        stackShade.className = 'stack-shade';
+        document.getElementById('core-stage').appendChild(stackShade);
+    }
+    const vh = window.innerHeight;
+    const phone = window.innerWidth < 900;
+    stack.querySelectorAll('.step').forEach(step => {
+        const text = step.firstElementChild;
+        if (!phone) { text.style.opacity = text.style.visibility = ''; return; }
+        const r = step.getBoundingClientRect();
+        const enter = clamp((vh - r.top - text.offsetHeight * 0.75) / (text.offsetHeight * 0.25), 0, 1);
+        const leave = clamp(1 - (vh - r.bottom) / (vh * 0.16), 0, 1);
+        const o = Math.min(enter, leave);
+        text.style.opacity = o;
+        text.style.visibility = o ? '' : 'hidden';
+    });
+    const s = stack.getBoundingClientRect();
+    stackShade.style.opacity = phone ? clamp((vh - s.top) / (vh * 0.6), 0, 1) * clamp(s.bottom / (vh * 0.8), 0, 1) : 0;
+}
+
 // The headlines of the two big scenes step aside for the object.
 function paintScenes() {
     if (FX_REDUCED) return;
+    paintSteps();
     const progress = (id) => {
         const el = document.getElementById(id);
         if (!el) return 0;

@@ -530,3 +530,11 @@ button, .btn { -webkit-user-select: none; user-select: none; }
     .step-in { padding-top: 64px; }
     .step-text { font-size: 1rem; line-height: 1.45; }
 }
+
+/* ---------- Phone stack: pinned text over a still shade ---------- */
+.stack-shade { position: absolute; left: 0; right: 0; bottom: 0; height: 68svh; opacity: 0; background: linear-gradient(180deg, transparent, rgba(11, 9, 8, 0.9) 22%, var(--bg) 40%); }
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+    .step { min-height: 160svh; }
+    .step-in { position: sticky; bottom: 0; padding-top: 16px; background: none; }
+}
+@media (max-width: 899px) and (max-height: 700px) { .stack-shade { height: 76svh; } }
