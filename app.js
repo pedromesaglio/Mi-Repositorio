@@ -60,6 +60,7 @@ function setMode(mode) {
         listNav.hidden = false;
         toggleBtn.textContent = t('modeToGraph');
         teardownGraph();
+        measureCore();
     }
 }
 
@@ -87,7 +88,6 @@ function setLang(lang) {
     closeDetailPanel();
     applyTranslations();
     buildListView();
-    buildConstellation();
     setMode(document.body.dataset.mode);
 }
 
@@ -101,7 +101,7 @@ function initModeToggle() {
     const toggleBtn = document.getElementById('mode-toggle');
     toggleBtn.addEventListener('click', () => {
         const next = document.body.dataset.mode === 'graph' ? 'list' : 'graph';
-        const go = () => { setMode(next); initChapters(); };
+        const go = () => setMode(next);
         if (document.startViewTransition && !FX_REDUCED) {
             document.startViewTransition(go);
         } else {
@@ -175,18 +175,6 @@ function initListNav() {
     onScroll();
 }
 
-// Browsers without scroll-driven animations: scale the wordmark by hand.
-function initWordmark() {
-    if (window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()')) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const name = document.getElementById('hero-name');
-    const update = () => {
-        const p = Math.min(1, Math.max(0, window.pageYOffset / window.innerHeight));
-        name.style.transform = `scale(${1 - p * 0.06})`;
-    };
-    window.addEventListener('scroll', () => window.requestAnimationFrame(update), { passive: true });
-}
-
 document.addEventListener('DOMContentLoaded', () => {
     try {
         const savedLang = localStorage.getItem('lang');
@@ -196,16 +184,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     applyTranslations();
+    initCore();
     buildListView();
-    buildConstellation();
     initModeToggle();
     initLangToggle();
     initPanel();
     initMenu();
     initListNav();
-    initWordmark();
-    initFxStatic();
-    if (window.initSky) initSky();
 
     setMode('list');
 });

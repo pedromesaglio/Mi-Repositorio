@@ -1,7 +1,16 @@
 // ---------------------------------------------------------------------------
-// List mode: the page as a walk through an AI engineer's sky. Projects play out
-// on screen first; the rest of the content follows on the same dark canvas.
+// List mode: manifesto, the stack (told by the core), projects, experience and
+// contact. Built from data.js so both languages share one layout.
 // ---------------------------------------------------------------------------
+
+// Top to bottom, matching the five layers of the core.
+const STACK_ORDER = ['ai-engineering', 'backend', 'data-integration', 'frontend', 'cloud-devops'];
+
+const PROJECT_SHOTS = {
+    'secretaria': ['secretaria-1', 'secretaria-2'],
+    'edisolutions': ['edisolutions-1', 'edisolutions-2'],
+    'mueble-libre': ['mueble-libre-1', 'mueble-libre-2']
+};
 
 function renderTagList(tags) {
     if (!tags || !tags.length) return '';
@@ -16,151 +25,143 @@ function buildListView() {
     const edisolutions = byId['edisolutions'];
     const educacion = byId['educacion'];
     const contacto = byId['contacto'];
-    const skills = nodes.filter(n => n.type === 'skill');
     const email = contacto.detail.channels.find(c => c.href.startsWith('mailto:'));
     const phone = contacto.detail.channels.find(c => c.href.startsWith('tel:'));
     const social = contacto.detail.channels.filter(c => c.href.startsWith('http'));
 
-    const showcase = [
-        { id: 'secretaria', tab: t('tabSecretaria'), node: byId['secretaria'] },
-        { id: 'edisolutions', tab: t('tabEdi'), node: edisolutions },
-        { id: 'mueble-libre', tab: t('tabMueble'), node: byId['mueble-libre'] }
-    ];
-    const capDesc = (s) => s.id === 'edisolutions' ? `${edisolutions.detail.title} · ${edisolutions.detail.companyNote}` : s.node.detail.desc;
-
-    const techChildren = (skillId) => nodes.filter(n => n.type === 'tech' && TECH_PARENT[n.id] === skillId);
     const chipsFor = (s) => {
-        const kids = techChildren(s.id);
-        if (kids.length) return kids.map(k => ({ id: k.id, label: k.label }));
-        return (s.detail.tags || []).map(label => ({ id: s.id, label }));
+        const kids = nodes.filter(n => n.type === 'tech' && TECH_PARENT[n.id] === s.id);
+        const own = kids.map(k => ({ id: k.id, label: k.label }));
+        const extra = (s.detail.tags || [])
+            .filter(label => !own.some(o => o.label.toLowerCase().includes(label.toLowerCase())))
+            .map(label => ({ id: s.id, label }));
+        return own.concat(extra).slice(0, 7);
     };
 
-    const techBand = ['Python', 'FastAPI', 'LangGraph', 'RAG', 'LLM apps', 'Next.js', 'PostgreSQL', 'AWS', 'Docker', 'Redis', 'Celery'];
-    const bandItems = techBand.map((w, i) => `<span class="band-item${i % 2 ? ' is-solid' : ''}">${escapeHtml(w)}</span><i class="band-dot"></i>`).join('');
+    const works = [
+        { id: 'secretaria', name: 'SecretarIA', desc: byId['secretaria'].detail.desc, tags: byId['secretaria'].detail.tags },
+        { id: 'edisolutions', name: 'Edisolutions', desc: edisolutions.detail.companyNote, tags: edisolutions.detail.tags },
+        { id: 'mueble-libre', name: 'Mueble Libre', desc: byId['mueble-libre'].detail.desc, tags: byId['mueble-libre'].detail.tags }
+    ];
 
     root.innerHTML = `
-        <section id="projects" class="sec showcase" data-tone="violet" aria-labelledby="projects-h">
-            <div class="wrap showcase-inner">
-                <h2 id="projects-h" class="sec-title on-sky reveal">${t('showTitle')}</h2>
-                <p class="sec-sub on-sky reveal">${t('showSub')}</p>
-
-                <div class="stage reveal">
-                    ${showcase.map((s) => `<div class="screen" data-screen="${s.id}">${screenMarkup(s.id, s.tab)}</div>`).join('')}
-                </div>
-
-                <div class="tabbar" role="tablist" aria-label="${escapeHtml(t('navProjects'))}">
-                    ${showcase.map((s, i) => `
-                        <button class="tab" role="tab" type="button" aria-selected="${i === 0}" data-tab="${s.id}">
-                            <span>${escapeHtml(s.tab)}</span><i class="tab-progress"></i>
-                        </button>`).join('')}
-                </div>
-
-                <div class="caps">
-                    ${showcase.map((s, i) => `
-                        <div class="cap" ${i ? 'hidden' : ''}>
-                            <p class="cap-desc">${escapeHtml(capDesc(s))}</p>
-                            ${renderTagList((s.node.detail.tags || []).slice(0, 7))}
-                            <button class="link-btn" type="button" data-detail="${s.id}">${t('showDetail')}</button>
-                        </div>`).join('')}
+        <section id="manifesto" class="manifesto" aria-labelledby="manifesto-h">
+            <div class="manifesto-pin">
+                <h2 id="manifesto-h" class="journey-title">${escapeHtml(t('journeyTitle'))}</h2>
+                <p class="journey-intro">${escapeHtml(t('journeyIntro'))}</p>
+                <div class="journey">
+                    <div class="journey-rail" aria-hidden="true"><span>0</span><i><b></b></i><span>1</span></div>
+                    <ol class="journey-stages">
+                        ${[1, 2, 3, 4, 5].map(n => `<li class="stage">${escapeHtml(t('stage' + n))}</li>`).join('')}
+                    </ol>
                 </div>
             </div>
         </section>
 
-        <div class="band" aria-hidden="true" data-tone="violet">
-            <div class="band-track">${bandItems}${bandItems}</div>
-        </div>
-
-        <section id="about" class="sec about" data-tone="indigo" aria-labelledby="about-h">
-            <div class="wrap">
-                <h2 id="about-h" class="sec-title reveal">${t('aboutTitle')}</h2>
-                <div class="bento about-bento">
-                    <div class="card about-card reveal">
-                        <p class="lead">${escapeHtml(pedro.detail.paragraphs[0])}</p>
-                        <p class="body">${escapeHtml(pedro.detail.paragraphs[1])}</p>
-                        <p class="body">${escapeHtml(pedro.detail.paragraphs[2])}</p>
-                    </div>
-                    <div class="glass tile tile-loc reveal">
-                        <span class="tile-k">${t('aboutFactLocation')}</span>
-                        <strong>${escapeHtml(pedro.detail.location)}</strong>
-                    </div>
-                    <div class="glass tile tile-study reveal">
-                        <span class="tile-k">${t('aboutFactStudies')}</span>
-                        <strong>${escapeHtml(educacion.detail.degree)}</strong>
-                        <span class="tile-sub">${escapeHtml(educacion.detail.institution)} · ${escapeHtml(educacion.detail.period)}</span>
-                    </div>
-                    <div class="glass tile tile-lang reveal">
-                        <span class="tile-k">${t('aboutFactLanguages')}</span>
-                        <ul class="lang-list">${educacion.detail.languages.map(l => `<li><strong>${escapeHtml(l.lang)}</strong><span>${escapeHtml(l.level)}</span></li>`).join('')}</ul>
-                    </div>
+        <section id="assembly" class="assembly" aria-labelledby="stack-h">
+            <div class="scene-pin">
+                <div class="assembly-copy">
+                    <h2 id="stack-h" class="display">${escapeHtml(t('stackTitle'))}</h2>
+                    <p class="step-text">${escapeHtml(t('stackHint'))}</p>
                 </div>
             </div>
         </section>
 
-        <section id="experience" class="sec experience" data-tone="blue" aria-labelledby="experience-h">
-            <div class="wrap">
-                <h2 id="experience-h" class="sec-title reveal">${t('expTitle')}</h2>
-                <div class="bento exp-bento">
-                    <figure class="glass exp-shot reveal"><img src="assets/projects/edisolutions-2.jpg" width="1700" height="1062" loading="lazy" decoding="async" alt="${escapeHtml(t('shotAlt'))} Edisolutions"></figure>
-                    <div class="card exp-card reveal">
-                        <div class="exp-head">
-                            <div>
-                                <p class="exp-role">${escapeHtml(edisolutions.detail.title)}</p>
-                                <p class="exp-company">${escapeHtml(edisolutions.detail.company)} · ${escapeHtml(edisolutions.detail.companyNote)}</p>
-                            </div>
-                            <p class="exp-period">${escapeHtml(edisolutions.detail.period)}</p>
+        <section id="stack" class="stack" aria-label="Stack">
+            ${STACK_ORDER.map((id, i) => {
+                const s = byId[id];
+                return `
+                <article class="step">
+                    <div class="step-in">
+                        <img class="step-still" src="assets/nucleo/capa-${i + 1}.webp" alt="">
+                        <h3 class="step-title">${escapeHtml(s.detail.title)}</h3>
+                        <p class="step-text">${escapeHtml(s.detail.text)}</p>
+                        <div class="chips">
+                            ${chipsFor(s).map(c => `<button type="button" class="chip" data-node="${c.id}" data-label="${escapeHtml(c.label)}" aria-pressed="false">${escapeHtml(c.label)}</button>`).join('')}
                         </div>
-                        <ul class="exp-list">
-                            ${edisolutions.detail.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join('')}
-                        </ul>
-                        ${renderTagList(edisolutions.detail.tags)}
+                        <p class="readout" aria-live="polite">${escapeHtml(t('skillsEmpty'))}</p>
+                        <button class="link-btn" type="button" data-detail="${id}">${escapeHtml(t('showDetail'))}</button>
                     </div>
-                </div>
-            </div>
+                </article>`;
+            }).join('')}
         </section>
 
-        <section id="skills" class="sec skills" data-tone="violet" aria-labelledby="skills-h">
+        <section id="projects" class="projects" aria-labelledby="projects-h">
             <div class="wrap">
-                <h2 id="skills-h" class="sec-title reveal">${t('skillsTitle')}</h2>
-                <p class="sec-sub reveal">${t('skillsLead')}</p>
-                <p id="skills-readout" class="skills-readout reveal" aria-live="polite">${t('skillsEmpty')}</p>
-                <div class="bento skills-bento">
-                    ${skills.map((s, i) => `
-                        <div class="${i === 0 ? 'card' : 'glass'} skill sk-${i} reveal">
-                            <h3>${escapeHtml(s.detail.title)}</h3>
-                            <p>${escapeHtml(s.detail.text)}</p>
-                            <div class="chips">
-                                ${chipsFor(s).map(c => `<button type="button" class="chip" data-node="${c.id}" data-label="${escapeHtml(c.label)}" aria-pressed="false">${escapeHtml(c.label)}</button>`).join('')}
-                            </div>
+                <h2 id="projects-h" class="display reveal">${escapeHtml(t('showTitle'))}</h2>
+                <p class="sub reveal">${escapeHtml(t('showSub'))}</p>
+                ${works.map(w => `
+                <article class="work">
+                    <div class="work-media">
+                        ${PROJECT_SHOTS[w.id].map((n, k) => `<img src="assets/projects/${n}.jpg" width="1700" height="1062" loading="lazy" decoding="async" alt="${escapeHtml(t('shotAlt'))} ${w.name} (${k + 1}/2)">`).join('')}
+                    </div>
+                    <div class="work-info">
+                        <h3 class="work-name reveal">${w.name}</h3>
+                        <div class="reveal">
+                            <p class="work-desc">${escapeHtml(w.desc)}</p>
+                            ${renderTagList((w.tags || []).slice(0, 7))}
+                            <button class="link-btn" type="button" data-detail="${w.id}">${escapeHtml(t('showDetail'))}</button>
                         </div>
-                    `).join('')}
+                    </div>
+                </article>`).join('')}
+            </div>
+        </section>
+
+        <section id="experience" class="experience" aria-labelledby="experience-h">
+            <div class="wrap split">
+                <h2 id="experience-h" class="display reveal">${escapeHtml(t('expTitle'))}</h2>
+                <div>
+                    <h3 class="exp-role reveal">${escapeHtml(edisolutions.detail.title)}</h3>
+                    <p class="exp-company reveal">${escapeHtml(edisolutions.detail.company)}. ${escapeHtml(edisolutions.detail.period)}</p>
+                    <ul class="exp-list">
+                        ${edisolutions.detail.bullets.map(b => `<li class="reveal">${escapeHtml(b)}</li>`).join('')}
+                    </ul>
                 </div>
             </div>
         </section>
 
-        <section id="contact" class="contact" data-tone="dusk" aria-labelledby="contact-h">
+        <section id="about" class="about" aria-labelledby="about-h">
+            <div class="wrap split">
+                <h2 id="about-h" class="display reveal">${escapeHtml(t('aboutTitle'))}</h2>
+                <div>
+                    <p class="about-lead reveal">${escapeHtml(pedro.detail.paragraphs[1])}</p>
+                    <p class="about-body reveal">${escapeHtml(pedro.detail.paragraphs[2])}</p>
+                    <dl class="facts">
+                        <div class="reveal"><dt>${escapeHtml(t('aboutFactStudies'))}</dt><dd>${escapeHtml(educacion.detail.degree)}, ${escapeHtml(educacion.detail.institution)}. ${escapeHtml(educacion.detail.period)}</dd></div>
+                        <div class="reveal"><dt>${escapeHtml(t('aboutFactLanguages'))}</dt><dd>${educacion.detail.languages.map(l => `${escapeHtml(l.lang)}: ${escapeHtml(l.level)}`).join('<br>')}</dd></div>
+                        <div class="reveal"><dt>${escapeHtml(t('aboutFactLocation'))}</dt><dd>${escapeHtml(pedro.detail.location)}</dd></div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <section id="rebuild" class="rebuild" aria-label="${escapeHtml(t('rebuildTitle'))}">
+            <div class="scene-pin"><p class="rebuild-copy">${escapeHtml(t('rebuildTitle'))}</p></div>
+        </section>
+
+        <section id="contact" class="contact" aria-labelledby="contact-h">
             <div class="contact-in">
-                <h2 id="contact-h" class="contact-display">${escapeHtml(t('contactDisplay'))}</h2>
-                <p class="contact-line">${escapeHtml(contacto.detail.intro)}</p>
-                <a class="mail-card" href="${email.href}">${escapeHtml(email.label)}</a>
-                <div class="contact-foot">
-                    <p><a href="${phone.href}">${escapeHtml(phone.label)}</a> · ${escapeHtml(pedro.detail.location)}</p>
-                    <p class="contact-social">${social.map(c => `<a href="${c.href}" target="_blank" rel="noopener">${escapeHtml(c.label)}</a>`).join('')}<a href="assets/CV_Pedro_Mesaglio.pdf" download>${t('cvLabel')}</a></p>
-                </div>
+                <h2 id="contact-h" class="contact-display reveal">${escapeHtml(t('contactDisplay'))}</h2>
+                <p class="contact-line reveal">${escapeHtml(contacto.detail.intro)}</p>
+                <a class="btn btn-accent mail reveal" href="${email.href}">${escapeHtml(email.label)}</a>
+                <p class="contact-social reveal">
+                    <a href="${phone.href}">${escapeHtml(phone.label)}</a>
+                    ${social.map(c => `<a href="${c.href}" target="_blank" rel="noopener">${escapeHtml(c.label)}</a>`).join('')}
+                    <a href="assets/CV_Pedro_Mesaglio.pdf" download>${escapeHtml(t('cvLabel'))}</a>
+                </p>
             </div>
+            <footer class="site-foot"><span>${escapeHtml(t('footerTag'))}</span><span>${escapeHtml(t('footerRights'))}</span></footer>
         </section>
-
-        <footer class="site-foot" data-tone="dusk">
-            <p class="foot-name" aria-hidden="true">Pedro Mesaglio</p>
-            <p>${t('footerTag')}</p>
-            <p class="site-foot-year">${t('footerRights')}</p>
-        </footer>
     `;
 
-    initFxList();
+    root.querySelectorAll('[data-detail]').forEach(btn => btn.addEventListener('click', () => openDetailPanel(btn.dataset.detail)));
     initReveal(root);
-    initShowcase(root);
-    initSkillsExplorer(root, nodes);
-    if (window.initSky) initSky();
+    initChips(root, nodes);
+    document.querySelectorAll('.core-label').forEach((label, i) => { label.textContent = byId[STACK_ORDER[i]].detail.title; });
+    measureCore();
+    paintScenes();
+    paintWords();
+    paintShots();
 }
 
 // Entrance: heading, text, picture rise in turn as their section enters.
@@ -179,17 +180,13 @@ function initReveal(root) {
             entry.target.classList.add('in');
             io.unobserve(entry.target);
         });
-    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
     els.forEach(el => io.observe(el));
 }
 
 // Live thing: choose a technology, read which projects it is really used in.
-function initSkillsExplorer(root, nodes) {
-    const readout = root.querySelector('#skills-readout');
-    const chips = [...root.querySelectorAll('.chip')];
-    if (!readout) return;
+function initChips(root, nodes) {
     const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
-
     const usedBy = (id) => {
         const names = new Set();
         GRAPH_EDGES.forEach(([a, b]) => {
@@ -200,26 +197,20 @@ function initSkillsExplorer(root, nodes) {
         return [...names];
     };
 
-    let current = null;
-    chips.forEach(chip => {
-        chip.addEventListener('click', () => {
-            const same = current === chip;
-            chips.forEach(c => { c.classList.remove('is-on'); c.setAttribute('aria-pressed', 'false'); });
-            if (same) {
-                current = null;
-                readout.textContent = t('skillsEmpty');
-                readout.classList.remove('has-value');
-                return;
-            }
-            current = chip;
-            chip.classList.add('is-on');
-            chip.setAttribute('aria-pressed', 'true');
+    root.querySelectorAll('.step').forEach(step => {
+        const readout = step.querySelector('.readout');
+        const chips = [...step.querySelectorAll('.chip')];
+        chips.forEach(chip => chip.addEventListener('click', () => {
+            const on = chip.getAttribute('aria-pressed') !== 'true';
+            chips.forEach(c => c.setAttribute('aria-pressed', 'false'));
+            chip.setAttribute('aria-pressed', String(on));
+            readout.classList.toggle('has-value', on);
+            if (!on) { readout.textContent = t('skillsEmpty'); return; }
             const list = usedBy(chip.dataset.node);
             const joined = list.length > 1
                 ? `${list.slice(0, -1).join(', ')} ${t('skillsAnd')} ${list[list.length - 1]}`
                 : list[0] || '—';
             readout.textContent = t('skillsUsedIn').replace('{tech}', chip.dataset.label).replace('{list}', joined);
-            readout.classList.add('has-value');
-        });
+        }));
     });
 }

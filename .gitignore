@@ -6,3 +6,6 @@ __pycache__/
 .vercel
 .taste-skill/
 .claude/
+assets/nucleo/*.jpeg
+assets/escritorio/*.jpeg
+assets/nucleo/*.mp4
