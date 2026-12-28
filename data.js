@@ -682,13 +682,6 @@ function getNodes() {
 
 const UI_STRINGS = {
     es: {
-        journeyTitle: "De 0 a 1",
-        journeyIntro: "Soy Ingeniero en IA y desarrollador Full-Stack. Construyo productos SaaS y de IA de punta a punta.",
-        stage1: "Definición funcional",
-        stage2: "Arquitectura",
-        stage3: "Desarrollo",
-        stage4: "Integraciones",
-        stage5: "Despliegue en la nube",
         rebuildTitle: 'Cinco capas, un solo producto.',
         stackHint: 'Así está armado mi stack. Seguí bajando y abrilo.',
         stackTitle: 'Un núcleo, cinco capas',
@@ -704,6 +697,7 @@ const UI_STRINGS = {
         modeToList: 'Ver como lista',
         modeToGraph: 'Ver grafo',
         graphHint: 'Explorá el grafo: arrastrá los nodos, pasá el mouse para ver conexiones, hacé click para ver el detalle.',
+        graphHintTouch: "Tocá una burbuja para ver el detalle.",
         langSwitchTo: 'EN',
         heroProjects: 'Ver proyectos',
         heroHint: 'Elegí un proyecto y mirá qué tecnologías lo sostienen.',
@@ -761,13 +755,6 @@ const UI_STRINGS = {
         footerRights: '2026 · Buenos Aires',
     },
     en: {
-        journeyTitle: "From 0 to 1",
-        journeyIntro: "I'm an AI Engineer and Full-Stack developer. I build SaaS and AI products end to end.",
-        stage1: "Functional scoping",
-        stage2: "Architecture",
-        stage3: "Development",
-        stage4: "Integrations",
-        stage5: "Cloud deployment",
         rebuildTitle: 'Five layers, one product.',
         stackHint: 'This is how my stack is put together. Scroll to open it.',
         stackTitle: 'One core, five layers',
@@ -783,6 +770,7 @@ const UI_STRINGS = {
         modeToList: 'View as list',
         modeToGraph: 'View graph',
         graphHint: 'Explore the graph: drag the nodes, hover to see connections, click for details.',
+        graphHintTouch: "Tap a bubble to see the details.",
         langSwitchTo: 'ES',
         heroProjects: 'See projects',
         heroHint: 'Pick a project and see which technologies hold it up.',

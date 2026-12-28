@@ -6,6 +6,9 @@
 
 const GRAPH_BREAKPOINT = 768;
 
+// No mouse to hover with: say what a finger can do instead.
+if (window.matchMedia('(pointer: coarse)').matches) document.querySelector('.graph-hint').dataset.i18n = 'graphHintTouch';
+
 let graphState = {
     svg: null,
     nodesLayer: null,
@@ -14,11 +17,13 @@ let graphState = {
     interactive: false
 };
 
+// Bubbles shrink with the phone so the ring never piles up.
 function nodeRadius(node) {
-    if (node.type === 'core') return 66;
-    if (node.featured) return 54;
-    if (node.type === 'tech') return 42;
-    return 48;
+    const k = Math.min(1, Math.max(0.78, window.innerWidth / 470));
+    if (node.type === 'core') return Math.round(66 * k);
+    if (node.featured) return Math.round(54 * k);
+    if (node.type === 'tech') return Math.round(42 * k);
+    return Math.round(48 * k);
 }
 
 function buildGraphDom() {

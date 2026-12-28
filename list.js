@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// List mode: manifesto, the stack (told by the core), projects, experience and
+// List mode: the stack (told by the core), projects, experience and
 // contact. Built from data.js so both languages share one layout.
 // ---------------------------------------------------------------------------
 
@@ -45,18 +45,6 @@ function buildListView() {
     ];
 
     root.innerHTML = `
-        <section id="manifesto" class="manifesto" aria-labelledby="manifesto-h">
-            <div class="manifesto-pin">
-                <h2 id="manifesto-h" class="journey-title">${escapeHtml(t('journeyTitle'))}</h2>
-                <p class="journey-intro">${escapeHtml(t('journeyIntro'))}</p>
-                <div class="journey">
-                    <div class="journey-rail" aria-hidden="true"><span>0</span><i><b></b></i><span>1</span></div>
-                    <ol class="journey-stages">
-                        ${[1, 2, 3, 4, 5].map(n => `<li class="stage">${escapeHtml(t('stage' + n))}</li>`).join('')}
-                    </ol>
-                </div>
-            </div>
-        </section>
 
         <section id="assembly" class="assembly" aria-labelledby="stack-h">
             <div class="scene-pin">
@@ -160,7 +148,6 @@ function buildListView() {
     document.querySelectorAll('.core-label').forEach((label, i) => { label.textContent = byId[STACK_ORDER[i]].detail.title; });
     measureCore();
     paintScenes();
-    paintWords();
     paintShots();
 }
 

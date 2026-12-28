@@ -41,7 +41,6 @@ function coreScenes() {
     const narrow = vw < 900;
     const top = (el) => el.getBoundingClientRect().top + window.pageYOffset;
     const hero = document.getElementById('top');
-    const manifesto = document.getElementById('manifesto');
     const stack = document.getElementById('stack');
     const projects = document.getElementById('projects');
     const contact = document.getElementById('contact');
@@ -59,19 +58,20 @@ function coreScenes() {
 
     // On the desk, the core stands in the middle of the drawn network.
     const heroPose = narrow
-        ? { x: 0.5, y: 0.47, w: Math.min(vw * 0.46, vh * 0.23), flat: 1 }
+        ? { x: 0.5, y: vh < 700 ? 0.47 : 0.43, w: Math.min(vw * 0.58, vh * (vh < 700 ? 0.26 : 0.28)), flat: 1 }
         : { x: 0.5, y: 0.54, w: Math.min(vw * 0.2, vh * 0.27), flat: 1 };
-    const readPose = narrow
-        ? { x: 0.5, y: 0.5, w: vw * 0.8, alpha: 0.14 }
-        : { x: 0.8, y: 0.5, w: Math.min(vw * 0.3, vh * 0.52) };
-    const side = narrow ? { x: 0.5, y: 0.31 } : { x: 0.7, y: 0.5 };
+    const side = narrow ? { x: 0.5, y: vh < 700 ? 0.19 : 0.27 } : { x: 0.7, y: 0.5 };
     const openPose = { x: narrow ? 0.33 : 0.5, y: 0.52, w: fit(narrow ? 0.66 : 0.82), e: 1, rim: 0.9, labels: 1 };
 
-    const list = [k(0, heroPose), k(top(manifesto), readPose), k(top(manifesto) + manifesto.offsetHeight - vh, readPose)];
+    // Without motion the core stands from the start: keep it clear of the name.
+    if (FX_REDUCED && narrow) Object.assign(heroPose, { y: 0.49, w: Math.min(vw * 0.36, vh * 0.2) });
+    const list = [k(0, heroPose)];
 
     // The big moment: centre stage, then the core comes apart under the scroll.
     const A = top(assembly), AL = assembly.offsetHeight - vh;
-    list.push(k(A, { x: 0.5, y: 0.53, w: big }), k(A + AL * 0.12, { x: 0.5, y: 0.53, w: big * 1.04 }));
+    // on a phone the headline sits above, so the core waits a little lower
+    const cy = narrow ? 0.6 : 0.53;
+    list.push(k(A, { x: 0.5, y: cy, w: big }), k(A + AL * 0.12, { x: 0.5, y: cy, w: big * 1.04 }));
     list.push(k(A + AL * 0.8, openPose), k(A + AL, openPose));
 
     // Then the camera travels layer by layer.
@@ -89,9 +89,16 @@ function coreScenes() {
     const closed = { x: 0.5, y: 0.58, w: big * 0.92, rim: 1 };
     list.push(k(R, { x: 0.5, y: 0.55, w: narrow ? fit(0.6) : fit(0.82), e: 1 }));
     list.push(k(R + RL * 0.75, closed), k(R + RL, closed));
-    list.push(k(top(contact), narrow
-        ? { x: 0.5, y: 0.27, w: Math.min(vw * 0.46, vh * 0.22), rim: 1 }
-        : { x: 0.75, y: 0.48, w: Math.min(vw * 0.28, vh * 0.44), rim: 1 }));
+    // On a phone the core takes whatever room is left above the headline at the
+    // very end of the page, and bows out if there is none.
+    let end = { x: 0.75, y: 0.48, w: Math.min(vw * 0.28, vh * 0.44), rim: 1 };
+    if (narrow) {
+        const head = contact.querySelector('.contact-display');
+        const room = top(head) - (document.documentElement.scrollHeight - vh) - 100;
+        const w = Math.max(60, Math.min(vw * 0.36, (room - 16) * 946 / 1519));
+        end = { x: 0.5, y: (72 + room / 2) / vh, w, rim: 1, alpha: room < 130 ? 0 : 1 };
+    }
+    list.push(k(Math.min(top(contact), document.documentElement.scrollHeight - vh), end));
     return list.sort((a, b) => a.at - b.at);
 }
 
@@ -164,12 +171,13 @@ function drawCore(p) {
 
     coreEls.labels.forEach((label, i) => {
         label.style.transform = `translate3d(0, ${(ys[i] + LAYERS[i].h / 2) * s}px, 0)`;
-        label.style.opacity = p.labels * clamp((part[i] - 0.72) / 0.28, 0, 1);
+        label.style.opacity = (window.innerWidth < 900 ? p.labels ** 4 : p.labels) * clamp((part[i] - 0.72) / 0.28, 0, 1);
     });
 
     coreEls.light.style.transform = `translate3d(${p.x * window.innerWidth}px, ${p.y * window.innerHeight}px, 0) scale(${1 + Math.sin(open * Math.PI) * 0.35})`;
     coreEls.light.style.opacity = p.alpha;
-    coreEls.rim.style.opacity = p.rim;
+    const phone = window.innerWidth < 900;
+    coreEls.rim.style.opacity = p.rim * (phone ? 0.4 : 1);
     // resting on the mat only while the desk is on screen
 
     // On the desk the core is seen from above, lying like a coaster. Scrolling
@@ -252,9 +260,16 @@ function initCore() {
     coreEls.lift = makeLifter(coreEls.morph, 'assets/nucleo/armado.webp');
     coreEls.spin = coreEls.layers.map((c, i) => makeSpinner(c, `assets/nucleo/capa-${i + 1}.webp`, SPIN_SHAPES[i]));
 
-    const onScroll = () => { fadeHeroFoot(); wakeCore(); paintWords(); paintShots(); paintScenes(); };
+    const onScroll = () => { fadeHeroFoot(); wakeCore(); paintShots(); paintScenes(); };
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', () => { measureCore(); paintWords(); paintScenes(); });
+    // Phone browsers fire resize as the URL bar slides; only a real change of
+    // shape should move the core.
+    let size = [window.innerWidth, window.innerHeight];
+    window.addEventListener('resize', () => {
+        if (window.innerWidth === size[0] && Math.abs(window.innerHeight - size[1]) < 160) return;
+        size = [window.innerWidth, window.innerHeight];
+        measureCore(); paintScenes();
+    });
     window.addEventListener('load', measureCore);
     if (document.fonts) document.fonts.ready.then(measureCore);
 
@@ -271,30 +286,6 @@ function initCore() {
     const ready = () => document.body.classList.add('is-loaded');
     coreEls.shut.decode ? coreEls.shut.decode().then(ready, ready) : ready();
     setTimeout(ready, 1200);
-}
-
-// From 0 to 1: each stage of the work lights up with the scroll, and the core
-// goes from dark to fully lit along with it.
-function paintWords() {
-    const section = document.getElementById('manifesto');
-    if (!section) return;
-    const stages = section.querySelectorAll('.stage');
-    const r = section.getBoundingClientRect();
-    const span = Math.max(1, r.height - window.innerHeight);
-    const p = FX_REDUCED ? 1 : clamp(-r.top / span / 0.86, 0, 1);
-    const active = Math.min(stages.length - 1, Math.floor(p * stages.length));
-    stages.forEach((s, i) => {
-        s.classList.toggle('is-done', i < active);
-        s.classList.toggle('is-on', i === active);
-    });
-    const fill = section.querySelector('.journey-rail b');
-    if (fill) fill.style.transform = `scaleY(${p})`;
-
-    // Dim only while the section holds the screen; ease in and out at its edges.
-    const enter = clamp(-r.top / (window.innerHeight * 0.4), 0, 1);
-    const leave = clamp((r.bottom - window.innerHeight * 0.35) / (window.innerHeight * 0.65), 0, 1);
-    const hold = FX_REDUCED ? 0 : Math.min(enter, leave);
-    if (coreEls) coreEls.shut.style.filter = hold > 0.01 ? `brightness(${lerp(1, lerp(0.45, 1.08, p), hold)}) saturate(${lerp(1, lerp(0.6, 1.05, p), hold)})` : '';
 }
 
 // Project screenshots tip up from depth as they come into view.
@@ -323,7 +314,10 @@ function paintScenes() {
     const outro = document.querySelector('.rebuild-copy');
     if (intro) {
         const k = smooth(clamp((progress('assembly') - 0.16) / 0.2, 0, 1));
-        intro.style.opacity = 1 - k;
+        const arrived = window.innerWidth < 900
+            ? clamp(1 - document.getElementById('assembly').getBoundingClientRect().top / (window.innerHeight * 0.2), 0, 1)
+            : 1;
+        intro.style.opacity = Math.min(1 - k, arrived);
         intro.style.transform = `translate3d(0, ${k * -60}px, 0)`;
     }
     if (outro) {
