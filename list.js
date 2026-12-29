@@ -96,30 +96,21 @@ function buildListView() {
         </section>
 
         <section id="experience" class="experience" aria-labelledby="experience-h">
-            <div class="wrap split">
-                <h2 id="experience-h" class="display reveal">${escapeHtml(t('expTitle'))}</h2>
-                <div>
+            <div class="wrap">
+                <div class="cards-head">
+                    <h2 id="experience-h" class="display reveal">${escapeHtml(t('expTitle'))}</h2>
                     <h3 class="exp-role reveal">${escapeHtml(edisolutions.detail.title)}</h3>
                     <p class="exp-company reveal">${escapeHtml(edisolutions.detail.company)}. ${escapeHtml(edisolutions.detail.period)}</p>
-                    <ul class="exp-list">
-                        ${edisolutions.detail.bullets.map(b => `<li class="reveal">${escapeHtml(b)}</li>`).join('')}
-                    </ul>
                 </div>
+                <ul class="cards">${experienceCards(edisolutions.detail.bullets)}</ul>
+                <p class="cards-note">${escapeHtml(cardCopy().note)}</p>
             </div>
         </section>
 
         <section id="about" class="about" aria-labelledby="about-h">
-            <div class="wrap split">
+            <div class="wrap">
                 <h2 id="about-h" class="display reveal">${escapeHtml(t('aboutTitle'))}</h2>
-                <div>
-                    <p class="about-lead reveal">${escapeHtml(pedro.detail.paragraphs[1])}</p>
-                    <p class="about-body reveal">${escapeHtml(pedro.detail.paragraphs[2])}</p>
-                    <dl class="facts">
-                        <div class="reveal"><dt>${escapeHtml(t('aboutFactStudies'))}</dt><dd>${escapeHtml(educacion.detail.degree)}, ${escapeHtml(educacion.detail.institution)}. ${escapeHtml(educacion.detail.period)}</dd></div>
-                        <div class="reveal"><dt>${escapeHtml(t('aboutFactLanguages'))}</dt><dd>${educacion.detail.languages.map(l => `${escapeHtml(l.lang)}: ${escapeHtml(l.level)}`).join('<br>')}</dd></div>
-                        <div class="reveal"><dt>${escapeHtml(t('aboutFactLocation'))}</dt><dd>${escapeHtml(pedro.detail.location)}</dd></div>
-                    </dl>
-                </div>
+                <div class="about-cards">${aboutCards(pedro, educacion)}</div>
             </div>
         </section>
 
@@ -145,6 +136,7 @@ function buildListView() {
     root.querySelectorAll('[data-detail]').forEach(btn => btn.addEventListener('click', () => openDetailPanel(btn.dataset.detail)));
     initReveal(root);
     initChips(root, nodes);
+    initCards(root);
     document.querySelectorAll('.core-label').forEach((label, i) => { label.textContent = byId[STACK_ORDER[i]].detail.title; });
     measureCore();
     paintScenes();

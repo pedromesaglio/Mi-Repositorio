@@ -140,16 +140,8 @@ main { position: relative; z-index: 1; }
 .tag-list { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 20px 0 8px; font-size: var(--t-ui); color: var(--bone-soft); }
 
 /* ---------- Experience + about ---------- */
-.experience, .about { padding: 16vh 0 0; }
-.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; }
-.split > .display { position: sticky; top: calc(var(--header-h) + 24px); }
 .exp-role { font-size: var(--t-lead); line-height: 1.2; }
 .exp-company { color: var(--amber); margin-top: 8px; font-weight: 600; }
-.exp-list { display: grid; gap: 28px; margin-top: 48px; font-size: clamp(1.0625rem, 0.9rem + 0.6vw, 1.375rem); line-height: 1.45; }
-.about-lead { font-size: var(--t-lead); line-height: 1.35; }
-.about-body { margin-top: 24px; color: var(--bone-soft); }
-.facts { display: grid; gap: 32px; margin-top: 56px; }
-.facts dt { color: var(--amber); font-weight: 600; margin-bottom: 6px; }
 
 /* ---------- Contact ---------- */
 .contact { min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding: 20vh var(--m) 28px; }
@@ -241,8 +233,7 @@ main { position: relative; z-index: 1; }
     .chips { margin-top: 16px; }
     .readout { margin-top: 10px; }
 
-    .work-info, .split { grid-template-columns: 1fr; gap: 24px; }
-    .split > .display { position: static; }
+    .work-info { grid-template-columns: 1fr; gap: 24px; }
     .work { margin-top: 10vh; }
     .contact { padding-top: 46vh; }
 
@@ -312,7 +303,6 @@ main { position: relative; z-index: 1; }
 
 .assembly-copy { max-width: min(30rem, 26vw); }
 .assembly-copy .display { font-size: clamp(2rem, 0.8rem + 2.4vw, 3.5rem); }
-.split > .display { font-size: clamp(2.25rem, 0.4rem + 3.6vw, 4.25rem); }
 @media (max-width: 899px) {
     .assembly-copy { max-width: none; }
     .core-label { font-size: 0.75rem; gap: 6px; }
@@ -507,10 +497,6 @@ button, .btn { -webkit-user-select: none; user-select: none; }
     .tag-list { gap: 8px; }
     .tag-list li { padding: 5px 11px; border-radius: var(--r-btn); background: rgba(243, 233, 218, 0.08); }
 
-    .exp-list { gap: 0; margin-top: 28px; font-size: 1.0625rem; line-height: 1.55; }
-    .exp-list li { position: relative; padding: 18px 0 0 24px; }
-    .exp-list li::before { content: ""; position: absolute; left: 0; top: calc(18px + 0.72em); width: 12px; height: 2px; background: var(--amber); }
-    .about-lead { font-size: 1.25rem; line-height: 1.5; }
 
     .contact { padding: calc(var(--header-h) + 32svh) var(--m) calc(24px + env(safe-area-inset-bottom, 0px)); }
     .contact-display { font-size: min(15vw, 4.5rem); text-align: center; }

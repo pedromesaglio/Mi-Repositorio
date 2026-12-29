@@ -64,7 +64,7 @@ const GRAPH_NODES_ES = [
             title: 'AI Engineer & Full-Stack Developer',
             company: 'Edisolutions',
             companyNote: 'Plataforma SaaS de gestión de consorcios',
-            period: 'May 2024 — Presente',
+            period: 'Mayo 2024 — Presente',
             bullets: [
                 'Diseñé y construí una plataforma SaaS end-to-end: backend, frontend, integraciones de terceros y despliegue.',
                 'APIs REST en Python/Flask con autenticación JWT, control de acceso por roles (RBAC) y aislamiento de datos por tenant.',
