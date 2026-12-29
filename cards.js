@@ -71,42 +71,13 @@ function experienceCards(bullets) {
         </li>`).join('');
 }
 
-function aboutCards(pedro, edu) {
-    const c = cardCopy();
-    const e = escapeHtml;
-    const level = (i) => 3 - i; // languages are listed from strongest to weakest
-    return `
-        <div class="card a-lead reveal">
-            <p class="about-lead">${e(pedro.detail.paragraphs[1])}</p>
-        </div>
-        <div class="card a-study reveal">
-            <h3>${e(t('aboutFactStudies'))}</h3>
-            <p><strong>${e(edu.detail.degree)}</strong><br>${e(edu.detail.institution)}</p>
-            <div class="d-study" aria-hidden="true"><span>2024</span><i></i><span>${e(c.now)}</span></div>
-            <p class="card-small">${e(edu.detail.period)}</p>
-        </div>
-        <div class="card a-lang reveal">
-            <h3>${e(t('aboutFactLanguages'))}</h3>
-            <ul>${edu.detail.languages.map((l, i) => `
-                <li><span><strong>${e(l.lang)}</strong><small>${e(l.level)}</small></span>
-                <span class="d-bars" aria-hidden="true">${[1, 2, 3].map(n => `<i class="${n <= level(i) ? 'on' : ''}"></i>`).join('')}</span></li>`).join('')}
-            </ul>
-        </div>
-        <div class="card a-place reveal">
-            <h3>${e(t('aboutFactLocation'))}</h3>
-            <p class="d-clock" data-tz="America/Argentina/Buenos_Aires">--:--</p>
-            <p><span class="d-pin" aria-hidden="true"></span>${e(pedro.detail.location)} · ${e(c.local)}</p>
-        </div>
-        <div class="card a-now reveal"><p>${e(pedro.detail.paragraphs[2])}</p></div>`;
-}
-
 let cardsClock = null;
 
 function initCards(root) {
     const c = cardCopy();
 
     // Play each loop only while its card is visible.
-    const cards = root.querySelectorAll('.card');
+    const cards = root.querySelectorAll('.card, .a-big');
     if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver(entries => entries.forEach(x => x.target.classList.toggle('play', x.isIntersecting)), { threshold: 0.2 });
         cards.forEach(el => io.observe(el));
@@ -124,11 +95,16 @@ function initCards(root) {
         }));
     });
 
+    initSpace(root);
+
     const clock = root.querySelector('.d-clock');
     clearInterval(cardsClock);
     if (clock) {
         const fmt = new Intl.DateTimeFormat('es-AR', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: clock.dataset.tz });
-        const tick = () => { clock.textContent = fmt.format(new Date()); };
+        const tick = () => {
+            clock.textContent = fmt.format(new Date());
+            paintSky(clock.closest('.card'), clock.textContent);
+        };
         tick();
         cardsClock = setInterval(tick, 15000);
     }
